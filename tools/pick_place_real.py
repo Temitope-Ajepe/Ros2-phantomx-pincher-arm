@@ -13,8 +13,8 @@ from rclpy.node import Node
 from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
 
 HOME = [0, 0, 0, 0]
-A_UP, A_DOWN = [36.9, 26.0, 82.0, 63.9], [36.9, 45.7, 81.4, 53.3]
-B_UP, B_DOWN = [-36.9, 26.0, 82.0, 63.9], [-36.9, 45.7, 81.4, 53.3]
+A_UP, A_DOWN = [36.9, 37.0, 65.0, 69.8], [36.9, 55.4, 62.9, 62.2]
+B_UP, B_DOWN = [-36.9, 37.0, 65.0, 69.8], [-36.9, 55.4, 62.9, 62.2]
 OPEN, CLOSED = 0.0155, 0.0095   # head about 1.5 cm: close slightly past it
 FINGERS = ["phantomx_pincher_gripper_finger1_joint", "phantomx_pincher_gripper_finger2_joint"]
 
@@ -48,8 +48,8 @@ def gripper(name, opening):
 
 gripper("open", OPEN)
 arm("hover A", A_UP)
+input("Place the figure under the open pads at A (hands away from the joints), then press Enter: ")
 arm("down at A", A_DOWN)
-input("Place the figure between the open pads at A (hands away from the joints), then press Enter: ")
 gripper("close", CLOSED)
 arm("up at A", A_UP)
 arm("hover B", B_UP)
@@ -57,6 +57,9 @@ arm("down at B", B_DOWN)
 gripper("open", OPEN)
 arm("up at B", B_UP)
 arm("hover A again", A_UP)
+arm("centre", [0, 26.0, 82.0, 63.9])
+m.max_velocity = 0.05
+m.max_acceleration = 0.05
 arm("home", HOME)
 print("finished", flush=True)
 os._exit(0)
