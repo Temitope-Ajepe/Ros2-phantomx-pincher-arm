@@ -13,8 +13,8 @@ from rclpy.node import Node
 from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
 
 HOME = [0, 0, 0, 0]
-A_UP, A_DOWN = [36.9, 37.0, 65.0, 69.8], [36.9, 55.4, 62.9, 62.2]
-B_UP, B_DOWN = [-36.9, 37.0, 65.0, 69.8], [-36.9, 55.4, 62.9, 62.2]
+A_UP, A_DOWN = [35.45, 21.5, 55.7, 77.0], [35.45, 39.6, 57.8, 77.0]
+B_UP, B_DOWN = [-37.55, 23.45, 53.12, 77.0], [-37.55, 41.26, 55.22, 77.0]
 OPEN, CLOSED = 0.0155, 0.0095   # head about 1.5 cm: close slightly past it
 FINGERS = ["phantomx_pincher_gripper_finger1_joint", "phantomx_pincher_gripper_finger2_joint"]
 
