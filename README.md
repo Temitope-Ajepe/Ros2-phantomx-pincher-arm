@@ -89,6 +89,11 @@ Safety: before launching, check the bus with the professor's `arbotix_test` (twi
 - Table-height calibration with a ruler, base plate taped to the table to reduce shaking.
 - Rare MoveIt abort on a single move (status 6): rerunning the same move works.
 
+## Results (videos)
+
+- White cylinder, pick and place from A to B and back from B to A: https://drive.google.com/file/d/1EG75yyWVpv81Q-T7shVv98DWLCt8uQ63/view?usp=sharing
+- 1 cm tile, pick and place from A to B and back from B to A: https://drive.google.com/file/d/1qYHlDmZ5X453xkk66ObxIZ6KT58fdRI1/view?usp=sharing
+
 ## Credits and licences
 
 - `phantomx_pincher_description` and `phantomx_pincher_moveit_config` come from [snt-spacer/phantomx_pincher](https://github.com/snt-spacer/phantomx_pincher) (BSD 3-Clause, University of Luxembourg). Their licence is in `LICENSES/`. We changed the `ros2_control` entry, URDF, SRDF and kinematics for the real arm.
