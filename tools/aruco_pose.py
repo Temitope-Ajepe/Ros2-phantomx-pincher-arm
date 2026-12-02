@@ -3,7 +3,7 @@ import numpy as np
 
 data = np.load("camera_calib.npz")
 K, dist = data["K"], data["dist"]
-MARKER = 0.13   # side of the black square, in metres
+MARKER = 0.11   # side of the black square, in metres
 
 aruco = cv2.aruco
 dictionary = aruco.Dictionary_get(aruco.DICT_4X4_50)
@@ -25,6 +25,7 @@ while True:
             cv2.drawFrameAxes(frame, K, dist, rvecs[i], tvecs[i], MARKER / 2)
             x, y, z = tvecs[i][0]
             print(f"id {ids[i][0]}: x={x:.3f} y={y:.3f} z={z:.3f} m")
+            print("rvec:", rvecs[i][0])
 
     cv2.imshow("aruco", frame)
     if cv2.waitKey(1) == ord("q"):
